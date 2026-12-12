@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketTrack - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>PocketTrack</h1>
+            <p>Take control of your money.</p>
+        </header>
+
+        <section class="dashboard">
+
+            <div class="card">
+    <h3>Monthly Budget</h3>
+    <h2 id="budget">৳15,000</h2>
+    <button type="button" id="change-budget">
+        Change Budget
+    </button>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+               <h2 id="total-expenses">৳0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Remaining Balance</h3>
+               <h2 id="remaining-balance">৳15,000</h2>
+            </div>
+
+        </section>
+        <section class="add-expense">
+    <h2>Add a New Expense</h2>
+
+    <form id="expense-form">
+
+        <input
+            type="text"
+            id="expense-name"
+            placeholder="Expense name (e.g. Lunch)"
+            required
+        >
+
+        <input
+            type="number"
+            id="expense-amount"
+            placeholder="Amount in Taka"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <select id="expense-category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Education">Education</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+</section>
+
+        <section class="transactions">
+            <h2>Recent Transactions</h2>
+
+           <section class="transactions">
+    <h2>Recent Transactions</h2>
+
+    <div id="transaction-list">
+        <p>No expenses added yet.</p>
+    </div>
+</section>
+
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+

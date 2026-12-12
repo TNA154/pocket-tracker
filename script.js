@@ -59,34 +59,27 @@ changeBudgetButton.addEventListener("click", function() {
 // When someone submits the expense form
 expenseForm.addEventListener("submit", function(event) {
 
-    // Stop the page from refreshing
     event.preventDefault();
 
-    // Collect the information
     const name = expenseName.value.trim();
     const amount = Number(expenseAmount.value);
     const category = expenseCategory.value;
 
-    // Check the information
     if (!name || !Number.isFinite(amount) || amount <= 0) {
         alert("Please enter a valid expense.");
         return;
     }
 
-    // Create a new expense
     const expense = {
         name: name,
         amount: amount,
         category: category
     };
 
-    // Add it to our expense collection
     expenses.push(expense);
 
-    // Update the dashboard
     updateDashboard();
 
-    // Clear the form
     expenseForm.reset();
 
 });
@@ -95,26 +88,21 @@ expenseForm.addEventListener("submit", function(event) {
 // Update the dashboard
 function updateDashboard() {
 
-    // Calculate total spending
     const total = expenses.reduce(function(sum, expense) {
         return sum + expense.amount;
     }, 0);
 
-    // Calculate remaining money
     const remaining = monthlyBudget - total;
 
-    // Save expenses in browser storage
     localStorage.setItem(
         "expenses",
         JSON.stringify(expenses)
     );
 
-    // Update the numbers
     budgetDisplay.textContent = "৳" + monthlyBudget.toFixed(2);
     totalExpensesDisplay.textContent = "৳" + total.toFixed(2);
     remainingBalanceDisplay.textContent = "৳" + remaining.toFixed(2);
 
-    // Clear the old transaction list
     transactionList.innerHTML = "";
 
     if (expenses.length === 0) {
@@ -122,7 +110,6 @@ function updateDashboard() {
         return;
     }
 
-    // Display every expense
     expenses.forEach(function(expense, index) {
 
         const item = document.createElement("div");
@@ -134,11 +121,9 @@ function updateDashboard() {
         const price = document.createElement("span");
         price.textContent = "৳" + expense.amount.toFixed(2);
 
-        // Create a Delete button
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
 
-        // Delete this expense when clicked
         deleteButton.addEventListener("click", function() {
 
             expenses.splice(index, 1);
